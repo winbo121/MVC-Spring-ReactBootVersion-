@@ -43,7 +43,7 @@ dependencies {
 	implementation 'org.modelmapper:modelmapper:3.1.1' // dto에서 entity로 변환가능한 라이브러리 또는 entity에서 dto로 변환가능 (RootConfig에서 ModelMapper사용)
 	implementation 'net.coobird:thumbnailator:0.4.19' //파일 업로드 사진을 썸네일이라고 고정 크기 맞추는 작업이다.
 	implementation 'org.springframework.boot:spring-boot-starter-security' // 스프링 시큐리티
-
+	implementation 'com.google.code.gson:gson:2.10.1' //구글 Gson
 }
 
 tasks.named('test') {

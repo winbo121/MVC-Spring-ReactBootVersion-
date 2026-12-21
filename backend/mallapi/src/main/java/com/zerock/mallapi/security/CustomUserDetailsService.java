@@ -1,4 +1,4 @@
-package com.zerock.mallapi.Security;
+package com.zerock.mallapi.security;
 
 
 import com.zerock.mallapi.domain.Member;

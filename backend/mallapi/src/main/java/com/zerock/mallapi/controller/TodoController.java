@@ -6,6 +6,7 @@ import com.zerock.mallapi.dto.TodoDTO;
 import com.zerock.mallapi.service.TodoService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.log4j.Log4j2;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
@@ -18,6 +19,7 @@ public class TodoController {
 
     private final TodoService todoService;
 
+    @PreAuthorize("hasAnyRole('ROLE_ADMIN')") // ADMIN 권한만 API 조회 가능 (ROLE_ 앞에 붙은 이유는 MemberDTO에서 생성자에서 붙혀주어서 그렇게 되었습니다.)
     @GetMapping("/{tno}")
     public TodoDTO get(@PathVariable(name="tno") Long tno){
         return todoService.get(tno);

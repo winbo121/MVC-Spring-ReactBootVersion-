@@ -35,20 +35,4 @@ public class Member {
         memberRoleList.add(memberRole);
     }
 
-    public void clearRole(){
-        memberRoleList.clear();
-    }
-
-    public void changeSocial(boolean social){
-        this.social = social;
-    }
-
-    public void changeNickname(String nickName) {
-        this.nickName = nickName;
-    }
-
-    public void changePw(String pw){
-        this.pw = pw;
-    }
-
 }

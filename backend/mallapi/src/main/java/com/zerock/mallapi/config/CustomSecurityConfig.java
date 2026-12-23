@@ -3,6 +3,7 @@ package com.zerock.mallapi.config;
 import com.zerock.mallapi.security.filter.JWTCheckFilter;
 import com.zerock.mallapi.security.handler.APILoginFailHandler;
 import com.zerock.mallapi.security.handler.APILoginSuccessHandler;
+import com.zerock.mallapi.security.handler.CustomAccessDeniedHandler;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.log4j.Log4j2;
 import org.springframework.context.annotation.Bean;
@@ -68,6 +69,12 @@ public class CustomSecurityConfig {
 
         //API요청시 해더에 있는 JWT 토큰 검사
         http.addFilterBefore(new JWTCheckFilter(), UsernamePasswordAuthenticationFilter.class);
+
+        //해당 아이디 /api/member/login에서 받은 토큰으로 API요청시 만약에 사용자가 USER권한만 있는데 컨트롤러에 @PreAuthorize("hasAnyRole('ROLE_ADMIN')") 이면
+        //해당 403권한 불가로 인해 API호출을 못하게 막는것을 JSON형식으로 뿌려주기위한 헨들링 처리가 바로 이것이다.
+        http.exceptionHandling(config -> {
+           config.accessDeniedHandler(new CustomAccessDeniedHandler());
+        });
 
         return http.build();
     }
